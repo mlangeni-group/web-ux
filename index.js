@@ -14,6 +14,20 @@ import * as i18n from './lib/i18n.js';
 import * as store from './lib/store.js';
 import * as log from './lib/log.js';
 import * as perf from './lib/perf.js';
+import * as theme from './lib/theme.js';
+import * as accessibility from './lib/accessibility.js';
+import * as components from './lib/components.js';
+import * as motion from './lib/motion.js';
+import * as navigation from './lib/navigation.js';
+import * as data from './lib/data.js';
+import * as offline from './lib/offline.js';
+import * as css from './lib/css.js';
 
-export { ajax, bootstrap, encryption, utils, env, loader, dom, cookie, form, i18n, store, log, perf };
-export default { ajax, bootstrap, encryption, utils, env, loader, dom, cookie, form, i18n, store, log, perf };
+export {
+  ajax, bootstrap, encryption, utils, env, loader, dom, cookie, form, i18n, store, log, perf,
+  theme, accessibility, components, motion, navigation, data, offline, css,
+};
+export default {
+  ajax, bootstrap, encryption, utils, env, loader, dom, cookie, form, i18n, store, log, perf,
+  theme, accessibility, components, motion, navigation, data, offline, css,
+};
