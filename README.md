@@ -134,6 +134,7 @@ npm install @mlangeni-group/web-ux jquery bootstrap
 The package provides ESM and CommonJS builds, plus a standalone browser bundle. For a plain HTML page, use the browser bundle:
 
 ```html
+<link rel="stylesheet" src="/node_modules/@mlangeni-group/web-ux/dist/web-ux.css" />
 <script src="/node_modules/@mlangeni-group/web-ux/dist/web-ux.js"></script>
 ```
 
