@@ -1,0 +1,28 @@
+:root {
+  --webux-primary: #0d6efd;
+  --webux-secondary: #6c757d;
+  --webux-success: #198754;
+  --webux-danger: #dc3545;
+  --webux-warning: #ffc107;
+  --webux-info: #0dcaf0;
+  --webux-background: #fff;
+  --webux-surface: #f8f9fa;
+  --webux-text: #212529;
+  --webux-radius: 0.375rem;
+  --webux-density: 0;
+}
+
+[data-webux-density="compact"] {
+  --webux-density: -0.25rem;
+}
+
+[data-webux-density="spacious"] {
+  --webux-density: 0.25rem;
+}
+
+html[data-webux-theme="dark"] {
+  --webux-background: #212529;
+  --webux-surface: #343a40;
+  --webux-text: #f8f9fa;
+  color-scheme: dark;
+}

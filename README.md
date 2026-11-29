@@ -33,6 +33,96 @@ This package is designed for modern web apps that want:
 - Cookie helpers and DOM utilities
 - Safe-by-default text rendering in Bootstrap helpers, reduced-motion-aware toast effects, and accessible form errors
 
+## Modern UI/UX modules
+
+The package includes framework-independent helpers for complete application experiences:
+
+- **Theme system:** light, dark, system, compact/spacious density, and runtime CSS tokens
+- **Accessibility:** live announcements, focus traps, shortcut registration, inert regions, and skip links
+- **Components:** confirmation dialogs, drawers, command palettes, and dismissible banners
+- **Motion:** reduced-motion-aware animations, reveal effects, staggered transitions, and swipe gestures
+- **Navigation:** scroll restoration, route transitions, page titles, and back-to-top controls
+- **Data interfaces:** sorting, filtering, pagination, table state, and virtualized-range calculations
+- **Offline and local-first:** connectivity observers, operation queues, drafts, and cross-tab synchronization
+- **Resilient requests:** request deduplication and optimistic mutations with rollback
+- **Internationalization:** RTL document direction, pseudo-localization, missing-key reporting, and locale sorting
+
+```js
+import {
+  theme,
+  accessibility,
+  components,
+  ajax,
+  data,
+  offline,
+  navigation,
+  i18n,
+} from '@mlangeni-group/web-ux';
+
+theme.init();
+theme.setMode('system');
+theme.setDensity('comfortable');
+
+accessibility.addSkipLink('#main');
+accessibility.addShortcut('ctrl+k', () => {
+  components.commandPalette({
+    items: [
+      { label: 'Open settings', id: 'settings' },
+      { label: 'Sign out', id: 'logout' },
+    ],
+    onSelect: item => console.log(item.id),
+  });
+});
+
+const table = data.createTableState(rows, {
+  pageSize: 20,
+  searchKeys: ['name', 'email'],
+});
+const page = table.setQuery('Ada');
+
+await ajax.dedupe('users-page', () => ajax.get('/users'));
+
+await ajax.mutate('/todos/42', {
+  method: 'PATCH',
+  data: { completed: true },
+  optimistic: { completed: true },
+  onOptimistic: next => updateTodo(next),
+  rollback: () => restoreTodo(),
+});
+
+offline.enqueue('save-profile', () => ajax.post('/profile', profile));
+offline.watchConnectivity(isOnline => updateConnectionStatus(isOnline));
+
+i18n.setLocale('ar');
+i18n.setDocumentDirection();
+navigation.setPageTitle('Dashboard');
+```
+
+## Styles
+
+Styles are kept in separate files under [`lib/css/`](./lib/css/) for easy debugging
+and customization:
+
+- `theme.css` - design tokens and dark-theme variables
+- `components.css` - dialogs, drawers, command palette, and banners
+- `loader.css` - skeletons and loading animations
+- `navigation.css` - back-to-top and navigation UI
+- `cozy.css` - the optional cozy Bootstrap theme
+
+The modules load their matching stylesheet automatically. If the package is
+installed in a custom asset layout, configure the stylesheet base before using
+the UI modules:
+
+```js
+import { css } from '@mlangeni-group/web-ux';
+
+css.setStylesheetBase('/assets/@mlangeni-group/web-ux/lib/css');
+css.ensurePackageStyles();
+```
+
+You can also add `<link>` tags manually and disable automatic lookup by serving
+the files at `/node_modules/@mlangeni-group/web-ux/lib/css/<name>.css`.
+
 ## Installation
 
 Install the package and required browser dependencies:

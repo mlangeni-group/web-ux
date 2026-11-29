@@ -60,6 +60,8 @@ export const ajax: {
   abort(requestId: string): void;
   abortAll(): void;
   clearCache(): void;
+  dedupe<T = unknown>(key: string, operation: () => T | Promise<T>): Promise<T>;
+  mutate<T = unknown>(url: string, options?: { method?: string; data?: unknown; optimistic?: unknown; rollback?: (error: unknown) => void; onOptimistic?: (value: unknown) => void }): Promise<T>;
   removeCacheEntry(url: string, method?: string, data?: unknown): void;
   requestAll<T = unknown>(requests: RequestOptions[], options?: { showLoader?: boolean }): Promise<T[]>;
   sse(
@@ -263,6 +265,8 @@ export const form: {
   filePreview(inputSelector: string, previewSelector: string): void;
   charCounter(inputSelector: string, targetSelector: string, max: number): void;
   confirmReset(formSelector: string, message?: string): void;
+  enableDrafts(formSelector: string | HTMLFormElement, options: { key: string; interval?: number; restore?: boolean }): { save(): void; clear(): void; destroy(): void };
+  protectUnsavedChanges(formSelector: string | HTMLFormElement, message?: string): { isDirty(): boolean; markClean(): void; destroy(): void };
 };
 
 export const i18n: {
@@ -275,6 +279,10 @@ export const i18n: {
   formatRelativeTime(value: number, unit: Intl.RelativeTimeFormatUnit, options?: Intl.RelativeTimeFormatOptions, locale?: string): string;
   setLocale(locale: string): void;
   getLocale(): string;
+  setDocumentDirection(locale?: string): 'ltr' | 'rtl' | undefined;
+  onMissingKey(handler: (key: string, locale: string) => void): () => void;
+  pseudoTranslate(value: string): string;
+  sortLocale(values: unknown[], options?: Intl.CollatorOptions, locale?: string): unknown[];
 };
 
 export const store: {
@@ -300,6 +308,76 @@ export const perf: {
   measure<T>(label: string, fn: () => T): T;
 };
 
+export const theme: {
+  configure(options?: { storageKey?: string; attribute?: string; target?: HTMLElement | null; mode?: 'light' | 'dark' | 'system'; density?: 'compact' | 'comfortable' | 'spacious'; tokens?: Record<string, string> }): object;
+  resolveMode(mode?: 'light' | 'dark' | 'system'): 'light' | 'dark';
+  apply(mode?: 'light' | 'dark' | 'system'): 'light' | 'dark';
+  setMode(mode: 'light' | 'dark' | 'system'): 'light' | 'dark';
+  toggle(): 'light' | 'dark';
+  setDensity(density: 'compact' | 'comfortable' | 'spacious'): void;
+  setTokens(tokens: Record<string, string>): void;
+  getTheme(): { mode: string; resolvedMode: 'light' | 'dark'; density: string; tokens: Record<string, string> };
+  init(): (() => void) | object;
+};
+
+export const accessibility: {
+  announce(message: string, priority?: 'polite' | 'assertive'): void;
+  trapFocus(container: string | HTMLElement): { restore(): void };
+  addShortcut(combo: string, handler: (event: KeyboardEvent) => void, options?: { id?: string; target?: string | HTMLElement }): () => void;
+  removeShortcut(id: string): boolean;
+  setInert(container: string | HTMLElement, inert: boolean): void;
+  addSkipLink(target?: string, label?: string): HTMLAnchorElement | null;
+};
+
+export const components: {
+  confirmDialog(options?: { title?: string; message?: string; confirmText?: string; cancelText?: string; danger?: boolean; onConfirm?: () => void; onCancel?: () => void }): { close(): void; confirm(): void };
+  drawer(options?: { title?: string; body?: string; placement?: 'start' | 'end'; onClose?: () => void }): { close(): void; element: HTMLElement };
+  commandPalette(options?: { items?: Array<{ label: string; description?: string; [key: string]: unknown }>; placeholder?: string; onSelect?: (item: object) => void }): { close(): void; element: HTMLElement };
+  banner(container: string | HTMLElement, options?: { message?: string; variant?: string; dismissible?: boolean; action?: { label: string; handler: () => void } }): { close(): void; element: HTMLElement };
+};
+
+export const motion: {
+  prefersReducedMotion(): boolean;
+  animate(element: string | HTMLElement, keyframes: Keyframe[] | PropertyIndexedKeyframes, options?: KeyframeAnimationOptions): Animation | null;
+  stagger(elements: string | HTMLElement[], keyframes: Keyframe[] | PropertyIndexedKeyframes, options?: KeyframeAnimationOptions & { interval?: number }): Array<Animation | null>;
+  reveal(elements: string | HTMLElement[], options?: object): () => void;
+  swipe(element: string | HTMLElement, handlers?: { left?: (value: object) => void; right?: (value: object) => void; up?: (value: object) => void; down?: (value: object) => void; threshold?: number }): () => void;
+};
+
+export const navigation: {
+  scrollRestore(storageKey?: string): { save(): void; restore(): void; destroy(): void };
+  setPageTitle(title: string, prefix?: string): void;
+  routeTransition(callback: () => unknown, keyframes?: Keyframe[]): Promise<unknown> | unknown;
+  addBackToTop(options?: { threshold?: number; label?: string }): { element: HTMLElement; destroy(): void } | null;
+};
+
+export const data: {
+  sortRows<T>(rows: T[], key: keyof T, direction?: 'asc' | 'desc'): T[];
+  filterRows<T>(rows: T[], query: string, keys?: Array<keyof T>): T[];
+  paginate<T>(rows: T[], page?: number, pageSize?: number): { rows: T[]; page: number; pageSize: number; pageCount: number; total: number };
+  createTableState<T>(rows?: T[], options?: { sortKey?: keyof T; direction?: 'asc' | 'desc'; pageSize?: number; searchKeys?: Array<keyof T> }): object;
+  virtualRange(itemCount: number, scrollTop: number, viewportHeight: number, itemHeight: number, overscan?: number): { start: number; end: number; offsetTop: number; totalHeight: number };
+};
+
+export const offline: {
+  isOnline(): boolean;
+  watchConnectivity(onChange: (online: boolean) => void): () => void;
+  enqueue(id: string, operation: () => unknown | Promise<unknown>): string;
+  flushQueue(): Promise<{ completed: number; failed: number; failures: Array<{ id: string; error: unknown }> }>;
+  queueSize(): number;
+  clearQueue(): void;
+  saveDraft(prefix: string, id: string, value: unknown): boolean;
+  loadDraft(prefix: string, id: string): unknown | null;
+  removeDraft(prefix: string, id: string): boolean;
+  watchCrossTab(onChange: (value: unknown) => void, channelName?: string): { post(value: unknown): void; close(): void } | (() => void);
+};
+
+export const css: {
+  setStylesheetBase(base: string): void;
+  ensureStylesheet(name?: string, href?: string): HTMLLinkElement | null;
+  ensurePackageStyles(): Array<HTMLLinkElement | null>;
+};
+
 declare const webUx: {
   ajax: typeof ajax;
   bootstrap: typeof bootstrap;
@@ -314,6 +392,14 @@ declare const webUx: {
   store: typeof store;
   log: typeof log;
   perf: typeof perf;
+  theme: typeof theme;
+  accessibility: typeof accessibility;
+  components: typeof components;
+  motion: typeof motion;
+  navigation: typeof navigation;
+  data: typeof data;
+  offline: typeof offline;
+  css: typeof css;
 };
 
 export default webUx;
