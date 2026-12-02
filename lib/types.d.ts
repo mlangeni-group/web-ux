@@ -211,7 +211,7 @@ export const loader: {
   hideProgress(target?: string): void;
   showPageLoader(options?: object): void;
   hidePageLoader(options?: object): void;
-  loadingButton(selector: string, loading?: boolean | object): void;
+  loadingButton(selector: string, loading?: boolean | { loading?: boolean; text?: string }): void;
   showSkeleton(container: string | Element, options?: { rows?: number; animation?: string }): void;
   hideSkeleton(container: string | Element): void;
 };

@@ -566,10 +566,17 @@ loader.showSpinner('#app-loader');
 loader.showPageLoader({ type: 'dots' });
 loader.showPageLoader({ type: 'bars' });
 loader.loadingButton('#save-button', true);
+loader.loadingButton('#save-button', false);
 ```
 
 Available page loader presets: `spinner`, `dots`, `pulse`, `bounce`, `bars`,
 `ring`, `progress`, and `text`. Unknown preset names use `spinner`.
+
+While a button is loading, it shows a spinner and animated stripes, is disabled,
+and is marked busy for assistive technology. Its original content, disabled
+state, and `aria-busy` value are restored when loading ends. Stripes respect
+the user's reduced-motion preference. Pass `{ text: 'Saving...' }` to customize
+the loading label, or `{ loading: false }` to stop loading.
 
 Available helpers:
 
