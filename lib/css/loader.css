@@ -114,3 +114,27 @@
   width: 40%;
   animation: webux-loader-progress 1.4s ease-in-out infinite;
 }
+
+.webux-btn-loading,
+.btn.webux-btn-loading {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.16) 0,
+    rgba(255, 255, 255, 0.16) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  background-size: 2rem 2rem;
+  animation: webux-btn-loading-stripes 0.75s linear infinite;
+}
+
+@keyframes webux-btn-loading-stripes {
+  to { background-position: 2rem 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .webux-btn-loading,
+  .btn.webux-btn-loading {
+    animation: none;
+  }
+}
