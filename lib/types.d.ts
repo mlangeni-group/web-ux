@@ -309,14 +309,15 @@ export const perf: {
 };
 
 export const theme: {
-  configure(options?: { storageKey?: string; attribute?: string; target?: HTMLElement | null; mode?: 'light' | 'dark' | 'system'; density?: 'compact' | 'comfortable' | 'spacious'; tokens?: Record<string, string> }): object;
+  configure(options?: { storageKey?: string; attribute?: string; contrastStorageKey?: string; contrastAttribute?: string; target?: HTMLElement | null; mode?: 'light' | 'dark' | 'system'; contrast?: 'normal' | 'high'; density?: 'compact' | 'comfortable' | 'spacious'; tokens?: Record<string, string> }): object;
   resolveMode(mode?: 'light' | 'dark' | 'system'): 'light' | 'dark';
   apply(mode?: 'light' | 'dark' | 'system'): 'light' | 'dark';
   setMode(mode: 'light' | 'dark' | 'system'): 'light' | 'dark';
   toggle(): 'light' | 'dark';
+  setContrast(contrast: 'normal' | 'high'): 'normal' | 'high';
   setDensity(density: 'compact' | 'comfortable' | 'spacious'): void;
   setTokens(tokens: Record<string, string>): void;
-  getTheme(): { mode: string; resolvedMode: 'light' | 'dark'; density: string; tokens: Record<string, string> };
+  getTheme(): { mode: string; resolvedMode: 'light' | 'dark'; contrast: 'normal' | 'high'; density: string; tokens: Record<string, string> };
   init(): (() => void) | object;
 };
 

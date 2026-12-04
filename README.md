@@ -32,12 +32,13 @@ This package is designed for modern web apps that want:
 - Performance timing helpers and simple pub/sub event bus
 - Cookie helpers and DOM utilities
 - Safe-by-default text rendering in Bootstrap helpers, reduced-motion-aware toast effects, and accessible form errors
+- Optional React hooks for store subscriptions, dialogs, online status, and asynchronous forms
 
 ## Modern UI/UX modules
 
 The package includes framework-independent helpers for complete application experiences:
 
-- **Theme system:** light, dark, system, compact/spacious density, and runtime CSS tokens
+- **Theme system:** light, dark, system, compact/spacious density, runtime CSS tokens, and a high-contrast palette
 - **Accessibility:** live announcements, focus traps, shortcut registration, inert regions, and skip links
 - **Components:** confirmation dialogs, drawers, command palettes, and dismissible banners
 - **Motion:** reduced-motion-aware animations, reveal effects, staggered transitions, and swipe gestures
@@ -130,6 +131,106 @@ Install the package and required browser dependencies:
 ```bash
 npm install @mlangeni-group/web-ux jquery bootstrap
 ```
+
+### React compatibility
+
+React integrations are an optional subpath and require React 18 or newer:
+
+```bash
+npm install react
+```
+
+```jsx
+import { store } from '@mlangeni-group/web-ux';
+import { useOnlineStatus, useStore } from '@mlangeni-group/web-ux/react';
+
+const appStore = store.create({ userName: 'Ada' });
+
+function UserGreeting() {
+  const userName = useStore(appStore, 'userName');
+  const online = useOnlineStatus();
+
+  return <p>{online ? `Welcome, ${userName}` : 'You are offline'}</p>;
+}
+```
+
+`useStore` subscribes to one key in a web-ux store and updates React when that
+key changes. `useOnlineStatus` tracks browser connectivity and is safe to render
+on the server. Importing the React subpath does not add React to the core
+package entry point.
+
+#### Accessible dialogs and asynchronous forms
+
+`useDialog` supplies an accessible dialog role and label, Escape-to-close,
+keyboard focus trapping, and focus restoration. Render the dialog only while
+`open` is true:
+
+```jsx
+import { useDialog, useForm } from '@mlangeni-group/web-ux/react';
+
+function EditProfile() {
+  const dialog = useDialog({ label: 'Edit profile' });
+  const form = useForm({
+    initialValues: { email: '' },
+    validate: async values => (
+      values.email.includes('@') ? {} : { email: 'Enter a valid email address.' }
+    ),
+    onSubmit: async values => saveProfile(values),
+  });
+
+  return (
+    <>
+      <button {...dialog.triggerProps}>Edit profile</button>
+      {dialog.open && (
+        <section {...dialog.dialogProps}>
+          <form onSubmit={form.handleSubmit}>
+            <label htmlFor="profile-email">Email</label>
+            <input
+              id="profile-email"
+              value={form.values.email}
+              onChange={form.handleChange('email')}
+              onBlur={form.handleBlur('email')}
+              aria-invalid={Boolean(form.touched.email && form.errors.email)}
+            />
+            {form.touched.email && form.errors.email && (
+              <p role="alert">{form.errors.email}</p>
+            )}
+            {form.submitError && <p role="alert">Could not save your profile.</p>}
+            <button type="submit" disabled={form.isSubmitting}>
+              {form.isSubmitting ? 'Saving...' : 'Save'}
+            </button>
+            <button type="button" onClick={dialog.close}>Cancel</button>
+          </form>
+        </section>
+      )}
+    </>
+  );
+}
+```
+
+`useForm` exposes `values`, `errors`, `touched`, `dirty`, and `isSubmitting`.
+Async validator failures are available as `validationError`; submit failures
+are available as `submitError`, so the UI can present explicit feedback.
+
+#### High-contrast theme
+
+Enable the built-in high-contrast palette with `theme.setContrast('high')`.
+The preference is persisted, and `theme.setContrast('normal')` restores the
+standard palette:
+
+```js
+import { theme } from '@mlangeni-group/web-ux';
+
+theme.init();
+theme.setContrast('high');
+```
+
+The light and dark high-contrast palettes target at least **7:1** for text and
+link/focus colors against their surfaces and for labels on semantic buttons.
+The package test suite checks those token pairs. Custom token overrides and
+other combinations (such as opacity, images, and gradients) still need to be
+checked in the consuming UI; this preset does not replace a full accessibility
+audit.
 
 The package provides ESM and CommonJS builds, plus a standalone browser bundle. For a plain HTML page, use the browser bundle:
 

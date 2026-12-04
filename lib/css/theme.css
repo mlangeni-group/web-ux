@@ -26,3 +26,126 @@ html[data-webux-theme="dark"] {
   --webux-text: #f8f9fa;
   color-scheme: dark;
 }
+
+[data-webux-contrast="high"] {
+  --webux-primary: #0033cc;
+  --webux-secondary: #334155;
+  --webux-success: #005c32;
+  --webux-danger: #a40000;
+  --webux-warning: #ffdf00;
+  --webux-info: #005a70;
+  --webux-background: #ffffff;
+  --webux-surface: #f0f0f0;
+  --webux-text: #111111;
+  --webux-focus: #000000;
+  --webux-on-primary: #ffffff;
+  --webux-on-secondary: #ffffff;
+  --webux-on-success: #ffffff;
+  --webux-on-danger: #ffffff;
+  --webux-on-warning: #111111;
+  --webux-on-info: #ffffff;
+  color-scheme: light;
+}
+
+[data-webux-theme="dark"][data-webux-contrast="high"] {
+  --webux-primary: #a8c7ff;
+  --webux-secondary: #cbd5e1;
+  --webux-success: #8ce0ae;
+  --webux-danger: #ffb4ab;
+  --webux-warning: #ffe08a;
+  --webux-info: #8be9f5;
+  --webux-background: #000000;
+  --webux-surface: #141414;
+  --webux-text: #ffffff;
+  --webux-focus: #ffffff;
+  --webux-on-primary: #001a45;
+  --webux-on-secondary: #111827;
+  --webux-on-success: #003018;
+  --webux-on-danger: #4a0002;
+  --webux-on-warning: #332100;
+  --webux-on-info: #00343d;
+  color-scheme: dark;
+}
+
+[data-webux-contrast="high"] :focus-visible {
+  outline: 3px solid var(--webux-focus);
+  outline-offset: 3px;
+}
+
+[data-webux-contrast="high"] a {
+  color: var(--webux-primary);
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.15em;
+}
+
+[data-webux-contrast="high"] .btn-primary {
+  --bs-btn-color: var(--webux-on-primary);
+  --bs-btn-bg: var(--webux-primary);
+  --bs-btn-border-color: var(--webux-primary);
+  --bs-btn-hover-color: var(--webux-on-primary);
+  --bs-btn-hover-bg: var(--webux-primary);
+  --bs-btn-hover-border-color: var(--webux-primary);
+  --bs-btn-active-color: var(--webux-on-primary);
+  --bs-btn-active-bg: var(--webux-primary);
+  --bs-btn-active-border-color: var(--webux-primary);
+}
+
+[data-webux-contrast="high"] .btn-secondary {
+  --bs-btn-color: var(--webux-on-secondary);
+  --bs-btn-bg: var(--webux-secondary);
+  --bs-btn-border-color: var(--webux-secondary);
+  --bs-btn-hover-color: var(--webux-on-secondary);
+  --bs-btn-hover-bg: var(--webux-secondary);
+  --bs-btn-hover-border-color: var(--webux-secondary);
+  --bs-btn-active-color: var(--webux-on-secondary);
+  --bs-btn-active-bg: var(--webux-secondary);
+  --bs-btn-active-border-color: var(--webux-secondary);
+}
+
+[data-webux-contrast="high"] .btn-success {
+  --bs-btn-color: var(--webux-on-success);
+  --bs-btn-bg: var(--webux-success);
+  --bs-btn-border-color: var(--webux-success);
+  --bs-btn-hover-color: var(--webux-on-success);
+  --bs-btn-hover-bg: var(--webux-success);
+  --bs-btn-hover-border-color: var(--webux-success);
+  --bs-btn-active-color: var(--webux-on-success);
+  --bs-btn-active-bg: var(--webux-success);
+  --bs-btn-active-border-color: var(--webux-success);
+}
+
+[data-webux-contrast="high"] .btn-danger {
+  --bs-btn-color: var(--webux-on-danger);
+  --bs-btn-bg: var(--webux-danger);
+  --bs-btn-border-color: var(--webux-danger);
+  --bs-btn-hover-color: var(--webux-on-danger);
+  --bs-btn-hover-bg: var(--webux-danger);
+  --bs-btn-hover-border-color: var(--webux-danger);
+  --bs-btn-active-color: var(--webux-on-danger);
+  --bs-btn-active-bg: var(--webux-danger);
+  --bs-btn-active-border-color: var(--webux-danger);
+}
+
+[data-webux-contrast="high"] .btn-warning {
+  --bs-btn-color: var(--webux-on-warning);
+  --bs-btn-bg: var(--webux-warning);
+  --bs-btn-border-color: var(--webux-warning);
+  --bs-btn-hover-color: var(--webux-on-warning);
+  --bs-btn-hover-bg: var(--webux-warning);
+  --bs-btn-hover-border-color: var(--webux-warning);
+  --bs-btn-active-color: var(--webux-on-warning);
+  --bs-btn-active-bg: var(--webux-warning);
+  --bs-btn-active-border-color: var(--webux-warning);
+}
+
+[data-webux-contrast="high"] .btn-info {
+  --bs-btn-color: var(--webux-on-info);
+  --bs-btn-bg: var(--webux-info);
+  --bs-btn-border-color: var(--webux-info);
+  --bs-btn-hover-color: var(--webux-on-info);
+  --bs-btn-hover-bg: var(--webux-info);
+  --bs-btn-hover-border-color: var(--webux-info);
+  --bs-btn-active-color: var(--webux-on-info);
+  --bs-btn-active-bg: var(--webux-info);
+  --bs-btn-active-border-color: var(--webux-info);
+}
