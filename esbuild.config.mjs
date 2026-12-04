@@ -6,6 +6,7 @@ import { build } from 'esbuild';
 const rootDir = dirname(fileURLToPath(import.meta.url));
 const outDir = resolve(rootDir, 'dist');
 const entryPoint = resolve(rootDir, 'index.js');
+const reactEntryPoint = resolve(rootDir, 'lib/react.js');
 const shared = {
   entryPoints: [entryPoint],
   bundle: true,
@@ -36,6 +37,20 @@ await Promise.all([
     format: 'iife',
     globalName: 'webux',
   }),
+  build({
+    ...shared,
+    entryPoints: [reactEntryPoint],
+    outfile: resolve(outDir, 'web-ux-react.mjs'),
+    format: 'esm',
+    external: ['react'],
+  }),
+  build({
+    ...shared,
+    entryPoints: [reactEntryPoint],
+    outfile: resolve(outDir, 'web-ux-react.cjs'),
+    format: 'cjs',
+    external: ['react'],
+  }),
 ]);
 
-console.log(`Built ESM, CommonJS, and browser bundles in ${outDir}`);
+console.log(`Built ESM, CommonJS, browser, and React compatibility bundles in ${outDir}`);
