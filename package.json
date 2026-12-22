@@ -1,6 +1,6 @@
 {
   "name": "@mlangeni-group/web-ux",
-  "version": "1.4.4",
+  "version": "1.4.5",
   "description": "Browser-first frontend utilities for HTTP, Bootstrap, forms, i18n, storage, and accessibility",
   "type": "module",
   "main": "./dist/web-ux.cjs",
